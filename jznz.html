@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { font-family: sans-serif; background: #121212; color: white; text-align: center; padding: 20px; }
+        input { width: 90%; padding: 15px; border-radius: 10px; border: none; margin: 20px 0; background: #1e1e1e; color: white; }
+        button { background: #ff0000; color: white; border: none; padding: 15px 30px; border-radius: 10px; font-weight: bold; width: 95%; cursor: pointer; }
+        .info { font-size: 0.8rem; color: #888; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h2>YouTube Playlist Downloader</h2>
+    <p class="info">Playlist linkini yapışdırın, bütün mahnılar MP3 olaraq sənə göndəriləcək.</p>
+    
+    <input type="text" id="playlist-url" placeholder="https://youtube.com/playlist?list=...">
+    <button onclick="sendUrl()">YÜKLƏMƏYƏ BAŞLA</button>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand();
+
+        function sendUrl() {
+            let url = document.getElementById('playlist-url').value;
+            if (url.includes('playlist')) {
+                tg.sendData(url); // Linki bota göndərir
+                tg.close();
+            } else {
+                alert("Zəhmət olmasa düzgün playlist linki daxil edin!");
+            }
+        }
+    </script>
+</body>
+</html>
